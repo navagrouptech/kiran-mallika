@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3B0B14" />
+  <title>Yuva Kiran &amp; Sree Naga Malleshwari — శుభలేఖ</title>
+  <meta name="description" content="శుభలేఖ — You are cordially invited to the wedding ceremony of Yuva Kiran &amp; Sree Naga Malleshwari on 23 December 2026 at Sri Krishna Convention Hall." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="యువ కిరణ్ ❤️ శ్రీ నాగ మల్లేశ్వరి.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 1. OPENING PALACE DOORS GATE -->
+  <section id="opening-gate" class="opening-gate" aria-label="Palace Entrance">
+    <video
+      id="palace-video"
+      class="palace-video"
+      src="Golden_palace_doors_opening_ec8dd40b.mp4"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+
+    <div class="opening-vignette" aria-hidden="true"></div>
+
+    <div id="opening-overlay" class="opening-overlay">
+      <button id="tap-enter-btn" class="tap-door-circle" type="button" aria-label="Tap to enter and open the palace doors">
+        <span class="tap-door-ring" aria-hidden="true"></span>
+        <svg class="tap-door-key" viewBox="0 0 48 48" width="38" height="38" fill="none" aria-hidden="true">
+          <circle cx="24" cy="16" r="7" stroke="#E9CE79" stroke-width="2.2" />
+          <circle cx="24" cy="16" r="2.3" fill="#E9CE79" />
+          <path d="M24 23V39" stroke="#E9CE79" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M24 31H30" stroke="#E9CE79" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M24 36H28.5" stroke="#E9CE79" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="tap-door-label">Tap</span>
+      </button>
+    </div>
+
+    <button id="skip-intro-btn" class="skip-intro-btn hidden" type="button">Skip &rarr;</button>
+  </section>
+
+  <!-- Floating Music Toggle -->
+  <button
+    id="music-toggle"
+    class="music-toggle hidden"
+    type="button"
+    aria-label="Play or pause background music"
+    aria-pressed="false"
+    title="Toggle background music"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <svg class="music-icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- MAIN INVITATION -->
+  <main id="invitation-main" class="invitation-main" aria-hidden="true">
+    <!-- Subtle Floating Champagne-Gold Dust Canvas -->
+    <canvas id="gold-particles" class="gold-particles" aria-hidden="true"></canvas>
+
+    <!-- Hairline Editorial Frame -->
+    <div class="page-frame" aria-hidden="true"></div>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero-section">
+      <div class="container hero-inner">
+        <div class="hero-arch-card">
+          <!-- Delicate Gold Botanical Corners -->
+          <svg class="arch-ornament" viewBox="0 0 180 44" width="150" height="36" fill="none" aria-hidden="true">
+            <path d="M12 22H68M112 22H168" stroke="url(#champagneGrad)" stroke-width="1" stroke-linecap="round" />
+            <path d="M90 6L96 16L106 22L96 28L90 38L84 28L74 22L84 16L90 6Z" stroke="url(#champagneGrad)" stroke-width="1.2" fill="rgba(212,175,55,0.16)" />
+            <circle cx="90" cy="22" r="3" fill="#D4AF37" />
+            <defs>
+              <linearGradient id="champagneGrad" x1="12" y1="22" x2="168" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#AA8220" stop-opacity="0.2" />
+                <stop offset="0.5" stop-color="#D4AF37" />
+                <stop offset="1" stop-color="#AA8220" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <p class="telugu-invocation reveal" lang="te">శ్రీ గణేశాయ నమః · శుభలేఖ</p>
+          <p class="hero-kicker reveal">With the Blessings of Almighty &amp; Elders</p>
+
+          <h1 class="couple-names reveal">
+            <span class="shimmer-text">Yuva Kiran</span>
+            <span class="couple-ampersand" aria-label="and">&amp;</span>
+            <span class="shimmer-text">Sree Naga Malleshwari</span>
+          </h1>
+
+          <p class="hero-invite-copy reveal">
+            Request the honour of your presence and blessings as we unite in the sacred bond of marriage.
+          </p>
+
+          <div class="hero-date-pill reveal">
+            <span>23 December 2026</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>Muhurat 7:46 PM</span>
+          </div>
+
+          <a href="#save-the-date" class="scroll-cue reveal" aria-label="Scroll to Save the Date">
+            <span>Explore Invitation</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- TELUGU BLESSING BANNER -->
+    <section class="blessing-strip reveal">
+      <div class="container">
+        <p class="blessing-kicker" lang="te">శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు</p>
+        <p class="blessing-telugu" lang="te">“మాంగల్యం తంతునానేనా మమ జీవన హేతునా”</p>
+        <p class="blessing-translation">
+          Two souls, one sacred promise, blessed by tradition and timeless love.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SAVE THE DATE — GOLD SCRATCH CARD -->
+    <section id="save-the-date" class="section scratch-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-telugu" lang="te">శుభ దినం</p>
+          <h2 class="section-title">Save the Date</h2>
+          <p class="section-subtitle">Scratch the champagne-gold foil to unveil our auspicious wedding date</p>
+        </div>
+
+        <div class="scratch-card-wrapper reveal">
+          <div class="scratch-card" id="scratch-card">
+            <div class="scratch-reveal-content">
+              <p class="reveal-label">Subha Muhurtham</p>
+              <p class="reveal-day">Wednesday</p>
+              <p class="reveal-date">23 December 2026</p>
+              <p class="reveal-time">Muhurat at <strong>7:46 PM</strong> &middot; Dinner 7:00 PM onwards</p>
+              <p class="reveal-telugu" lang="te">శుభమస్తు</p>
+            </div>
+            <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Gold foil scratch card. Scratch to reveal the wedding date."></canvas>
+            <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <div class="scratch-actions">
+            <p id="scratch-status" class="scratch-status">Swipe across the gold foil with your finger</p>
+            <div class="scratch-btn-row">
+              <button id="reveal-fallback-btn" class="text-link-btn" type="button">Tap to Reveal</button>
+              <button id="add-calendar-btn" class="pill-outline-btn" type="button">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Add to Calendar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE COUNTDOWN -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-telugu" lang="te">శుభ ముహూర్త సమయం</p>
+          <h2 class="section-title">Countdown to the Muhurat</h2>
+          <p class="section-subtitle">Wednesday, 23 December 2026 &middot; 7:46 PM IST</p>
+        </div>
+
+        <div class="countdown-grid reveal" role="timer" aria-live="polite">
+          <div class="countdown-card">
+            <span id="cd-days" class="cd-value">00</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="countdown-card">
+            <span id="cd-hours" class="cd-value">00</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="countdown-card">
+            <span id="cd-minutes" class="cd-value">00</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <div class="countdown-card">
+            <span id="cd-seconds" class="cd-value">00</span>
+            <span class="cd-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CELEBRATION — SINGLE WEDDING CEREMONY -->
+    <section id="celebration" class="section celebration-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-telugu" lang="te">వివాహ వేడుక</p>
+          <h2 class="section-title">The Wedding Ceremony</h2>
+          <p class="section-subtitle">An evening of sacred Vedic rituals, blessings, and royal hospitality</p>
+        </div>
+
+        <article class="event-card reveal">
+          <div class="event-badge">Subha Vivaham</div>
+          <h3 class="event-name">Wedding Ceremony</h3>
+          <p class="event-telugu" lang="te">శుభ వివాహ మహోత్సవం</p>
+          <p class="event-date-banner">Wednesday, 23 December 2026</p>
+
+          <!-- Vertical Royal Timeline -->
+          <div class="ceremony-timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <span class="timeline-time">7:00 PM Onwards</span>
+                <span class="timeline-title">Grand Wedding Dinner</span>
+                <span class="timeline-note">Traditional festive feast &amp; warm welcome</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot timeline-dot-gold" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <span class="timeline-time highlight-burgundy">7:46 PM</span>
+                <span class="timeline-title">Subha Muhurtham</span>
+                <span class="timeline-note">Auspicious sacred wedding ceremony</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dress Code with Visual Silk Swatches -->
+          <div class="dress-code-box">
+            <div class="swatch-pair" aria-hidden="true">
+              <span class="swatch swatch-red"></span>
+              <span class="swatch swatch-gold"></span>
+            </div>
+            <div>
+              <span class="detail-label">Dress Code</span>
+              <span class="detail-value">Traditional Indian Attire &ndash; Red &amp; Gold</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. VENUE SECTION -->
+    <section id="venue" class="section venue-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-telugu" lang="te">వేదిక</p>
+          <h2 class="section-title">The Venue</h2>
+        </div>
+
+        <div class="venue-card reveal">
+          <div class="venue-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E9CE79" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3" fill="#D4AF37"></circle>
+            </svg>
+          </div>
+
+          <h3 class="venue-name">Sri Krishna Convention Hall</h3>
+          <p class="venue-city">Gangannagudem, Andhra Pradesh, India</p>
+          <address class="venue-address">
+            11-55, Eluru - Jangareddygudem Rd, Gangannagudem,<br />
+            Akkireddigudem, Andhra Pradesh 534450
+          </address>
+
+          <div class="venue-actions">
+            <a
+              href="https://share.google/5UHGEMs87fodxTfM9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="royal-btn"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              <span>Get Directions</span>
+            </a>
+
+            <button id="share-invite-btn" class="pill-outline-btn" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span id="share-btn-label">Share Invitation</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer reveal">
+      <div class="container">
+        <p class="footer-telugu" lang="te">సుస్వాగతం · శుభమస్తు</p>
+        <p class="footer-names">Yuva Kiran &amp; Sree Naga Malleshwari</p>
+        <p class="footer-meta">23 December 2026 &middot; Sri Krishna Convention Hall, Gangannagudem</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
