@@ -7,13 +7,15 @@
   const body = document.body;
   const openingGate = document.getElementById('opening-gate');
   const palaceVideo = document.getElementById('palace-video');
+  const revealVideo = document.getElementById('reveal-video');
   const tapEnterBtn = document.getElementById('tap-enter-btn');
-  const skipIntroBtn = document.getElementById('skip-intro-btn');
   const invitationMain = document.getElementById('invitation-main');
+  const heroStage = document.querySelector('.hero-stage');
   const musicToggle = document.getElementById('music-toggle');
   const bgMusic = document.getElementById('bg-music');
 
   let hasEntered = false;
+  let startedRevealVideo = false;
 
   // =========================================================
   // 2. AUDIO MANAGER (Ready for music.mp3 + soft Web Audio fallback)
@@ -144,8 +146,58 @@
   });
 
   // =========================================================
-  // 3. OPENING PALACE DOORS TRANSITION
+  // 3. OPENING PALACE DOORS -> ANIMATION VIDEO -> HERO REVEAL
   // =========================================================
+  function prepareHeroTextAnimation() {
+    let charIndex = 0;
+    const charTargets = document.querySelectorAll('[data-animate-chars="true"]');
+    charTargets.forEach((el) => {
+      const text = el.textContent.trim();
+      el.textContent = '';
+      const words = text.split(/\s+/);
+
+      words.forEach((word, wIdx) => {
+        const wordWrap = document.createElement('span');
+        wordWrap.style.display = 'inline-block';
+        wordWrap.style.whiteSpace = 'nowrap';
+
+        for (const ch of word) {
+          const span = document.createElement('span');
+          span.className = 'anim-char';
+          span.textContent = ch;
+          span.style.animationDelay = `${charIndex * 42}ms`;
+          charIndex += 1;
+          wordWrap.appendChild(span);
+        }
+
+        el.appendChild(wordWrap);
+        if (wIdx < words.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+          charIndex += 1;
+        }
+      });
+    });
+
+    const para = document.querySelector('[data-animate-words="true"]');
+    if (para) {
+      const baseDelayMs = Math.max(950, charIndex * 36);
+      const words = para.textContent.trim().split(/\s+/);
+      para.textContent = '';
+      words.forEach((word, idx) => {
+        const span = document.createElement('span');
+        span.className = 'anim-word';
+        span.textContent = word;
+        span.style.animationDelay = `${baseDelayMs + idx * 65}ms`;
+        para.appendChild(span);
+        if (idx < words.length - 1) {
+          para.appendChild(document.createTextNode(' '));
+        }
+      });
+    }
+  }
+
+  prepareHeroTextAnimation();
+
   function enterSite() {
     if (hasEntered) return;
     hasEntered = true;
@@ -156,8 +208,14 @@
     body.classList.remove('locked');
     musicToggle.classList.remove('hidden');
 
+    if (heroStage) {
+      requestAnimationFrame(() => {
+        heroStage.classList.add('animate-text');
+      });
+    }
+
     initGoldParticles();
-    initScratchCard();
+    initRoyalScroll();
     initScrollReveal();
 
     setTimeout(() => {
@@ -165,42 +223,68 @@
     }, 1050);
   }
 
+  async function playRevealVideo() {
+    if (startedRevealVideo || hasEntered) return;
+    startedRevealVideo = true;
+
+    if (!revealVideo) {
+      enterSite();
+      return;
+    }
+
+    revealVideo.classList.add('active');
+    try {
+      await revealVideo.play();
+    } catch {
+      enterSite();
+      return;
+    }
+
+    const onRevealTimeUpdate = () => {
+      if (revealVideo.duration && revealVideo.duration - revealVideo.currentTime <= 0.2) {
+        revealVideo.removeEventListener('timeupdate', onRevealTimeUpdate);
+        enterSite();
+      }
+    };
+
+    revealVideo.addEventListener('timeupdate', onRevealTimeUpdate);
+    revealVideo.addEventListener('ended', enterSite, { once: true });
+  }
+
   if (palaceVideo) {
     palaceVideo.pause();
     palaceVideo.currentTime = 0;
   }
+  if (revealVideo) {
+    revealVideo.pause();
+    revealVideo.currentTime = 0;
+  }
 
   tapEnterBtn.addEventListener('click', async () => {
     openingGate.classList.add('playing');
-    skipIntroBtn.classList.remove('hidden');
     AudioController.play();
 
     if (!palaceVideo) {
-      enterSite();
+      playRevealVideo();
       return;
     }
 
     try {
       await palaceVideo.play();
     } catch {
-      enterSite();
+      playRevealVideo();
       return;
     }
 
-    const onTimeUpdate = () => {
-      if (palaceVideo.duration && palaceVideo.duration - palaceVideo.currentTime <= 0.35) {
-        palaceVideo.removeEventListener('timeupdate', onTimeUpdate);
-        enterSite();
+    const onPalaceTimeUpdate = () => {
+      if (palaceVideo.duration && palaceVideo.duration - palaceVideo.currentTime <= 0.18) {
+        palaceVideo.removeEventListener('timeupdate', onPalaceTimeUpdate);
+        playRevealVideo();
       }
     };
 
-    palaceVideo.addEventListener('timeupdate', onTimeUpdate);
-    palaceVideo.addEventListener('ended', enterSite, { once: true });
-  });
-
-  skipIntroBtn.addEventListener('click', () => {
-    if (palaceVideo) palaceVideo.pause();
-    enterSite();
+    palaceVideo.addEventListener('timeupdate', onPalaceTimeUpdate);
+    palaceVideo.addEventListener('ended', playRevealVideo, { once: true });
   });
 
   // =========================================================
@@ -250,10 +334,10 @@
   }
 
   // =========================================================
-  // 5. GOLD FOIL SCRATCH CARD + SPARKLE BURST
+  // 5. ROYAL RED & GOLD UNROLLING SCROLL
   // =========================================================
-  let scratchInitialized = false;
-  let isCardRevealed = false;
+  let scrollInitialized = false;
+  let isScrollUnrolled = false;
 
   function triggerSparkleBurst(sparkleCanvas) {
     if (!sparkleCanvas) return;
@@ -276,7 +360,7 @@
         vy: Math.sin(angle) * speed - 1.2,
         size: 2 + Math.random() * 3,
         life: 1,
-        color: Math.random() > 0.35 ? '#D4AF37' : '#3B0B14',
+        color: Math.random() > 0.3 ? '#E9CE79' : '#FFF8E7',
       };
     });
 
@@ -303,176 +387,108 @@
     animateSparks();
   }
 
-  function initScratchCard() {
-    if (scratchInitialized) return;
-    scratchInitialized = true;
+  function initRoyalScroll() {
+    if (scrollInitialized) return;
+    scrollInitialized = true;
 
-    const card = document.getElementById('scratch-card');
-    const canvas = document.getElementById('scratch-canvas');
+    const royalScroll = document.getElementById('royal-scroll');
+    const parchment = document.getElementById('scroll-parchment');
+    const bottomRoller = document.getElementById('scroll-bottom-roller');
+    const unrollBtn = document.getElementById('unroll-btn');
+    const addCalBtn = document.getElementById('add-calendar-btn');
     const sparkleCanvas = document.getElementById('sparkle-canvas');
-    const statusText = document.getElementById('scratch-status');
-    const fallbackBtn = document.getElementById('reveal-fallback-btn');
 
-    if (!card || !canvas) return;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!royalScroll || !parchment) return;
 
-    let isDrawing = false;
-    let strokeCount = 0;
+    const BASE_HEIGHT = 40;
+    const OPEN_HEIGHT = 318;
 
-    function drawFoil() {
-      const rect = card.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function unrollScroll() {
+      if (isScrollUnrolled) return;
+      isScrollUnrolled = true;
+      royalScroll.classList.remove('is-dragging');
+      parchment.style.height = '';
+      royalScroll.classList.add('is-unrolled');
+      royalScroll.setAttribute('data-unrolled', 'true');
 
-      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, '#b38822');
-      grad.addColorStop(0.28, '#f0da92');
-      grad.addColorStop(0.5, '#d4af37');
-      grad.addColorStop(0.75, '#f5e2a4');
-      grad.addColorStop(1, '#9a7118');
+      if (unrollBtn) {
+        unrollBtn.setAttribute('aria-expanded', 'true');
+        unrollBtn.classList.add('hidden');
+      }
+      if (addCalBtn) {
+        addCalBtn.classList.remove('hidden');
+      }
 
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, rect.width, rect.height);
-
-      ctx.strokeStyle = 'rgba(59, 11, 20, 0.32)';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
-
-      ctx.fillStyle = '#3b0b14';
-      ctx.textAlign = 'center';
-      ctx.font = '600 13px "Cinzel", Georgia, serif';
-      ctx.fillText('SCRATCH TO REVEAL', rect.width / 2, rect.height / 2 - 8);
-
-      ctx.font = '400 15px "Noto Serif Telugu", serif';
-      ctx.fillText('శుభ దినం', rect.width / 2, rect.height / 2 + 18);
+      setTimeout(() => {
+        triggerSparkleBurst(sparkleCanvas);
+      }, 420);
     }
 
-    function completeReveal() {
-      if (isCardRevealed) return;
-      isCardRevealed = true;
-      canvas.classList.add('revealed');
-      triggerSparkleBurst(sparkleCanvas);
-      if (statusText) {
-        statusText.textContent = '23 December 2026 — Save the date!';
-      }
-      if (fallbackBtn) {
-        fallbackBtn.classList.add('hidden');
-      }
+    function attachDragTarget(targetEl) {
+      if (!targetEl) return;
+      let startY = null;
+      let dragged = false;
+
+      targetEl.addEventListener('pointerdown', (e) => {
+        if (isScrollUnrolled) return;
+        startY = e.clientY;
+        dragged = false;
+        royalScroll.classList.add('is-dragging');
+        if (targetEl.setPointerCapture) {
+          try {
+            targetEl.setPointerCapture(e.pointerId);
+          } catch {
+            // Ignore capture errors
+          }
+        }
+      });
+
+      targetEl.addEventListener('pointermove', (e) => {
+        if (startY === null || isScrollUnrolled) return;
+        const dy = Math.max(0, e.clientY - startY);
+        if (dy > 6) dragged = true;
+        const nextHeight = Math.min(OPEN_HEIGHT, BASE_HEIGHT + dy * 1.35);
+        parchment.style.height = `${nextHeight}px`;
+
+        if (dy >= 52) {
+          startY = null;
+          unrollScroll();
+        }
+      });
+
+      const endDrag = () => {
+        if (startY === null) return;
+        startY = null;
+        royalScroll.classList.remove('is-dragging');
+        if (!isScrollUnrolled) {
+          parchment.style.height = '';
+        }
+      };
+
+      targetEl.addEventListener('pointerup', endDrag);
+      targetEl.addEventListener('pointercancel', endDrag);
+
+      targetEl.addEventListener('click', () => {
+        if (!dragged && !isScrollUnrolled) {
+          unrollScroll();
+        }
+      });
     }
 
-    function checkRevealProgress() {
-      if (isCardRevealed) return;
-      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let transparent = 0;
-      const total = pixels.length / 4;
-      for (let i = 3; i < pixels.length; i += 32) {
-        if (pixels[i] < 128) transparent += 8;
+    attachDragTarget(bottomRoller);
+    attachDragTarget(unrollBtn);
+
+    // Also unroll when tapping anywhere on the rolled scroll / golden thread
+    royalScroll.addEventListener('click', () => {
+      if (!isScrollUnrolled) {
+        unrollScroll();
       }
-      if (transparent / total >= 0.42) {
-        completeReveal();
-      }
-    }
-
-    function getPoint(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
-    }
-
-    function scratchAt(point) {
-      if (isCardRevealed) return;
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 24, 0, Math.PI * 2);
-      ctx.fill();
-
-      strokeCount += 1;
-      if (strokeCount % 10 === 0) checkRevealProgress();
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
-      isDrawing = true;
-      scratchAt(getPoint(e));
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      if (isDrawing) scratchAt(getPoint(e));
-    });
-    window.addEventListener('pointerup', () => {
-      if (isDrawing) {
-        isDrawing = false;
-        checkRevealProgress();
-      }
-    });
-
-    canvas.addEventListener(
-      'touchstart',
-      (e) => {
-        isDrawing = true;
-        scratchAt(getPoint(e));
-      },
-      { passive: true }
-    );
-    canvas.addEventListener(
-      'touchmove',
-      (e) => {
-        if (!isDrawing) return;
-        e.preventDefault();
-        scratchAt(getPoint(e));
-      },
-      { passive: false }
-    );
-    canvas.addEventListener('touchend', () => {
-      if (isDrawing) {
-        isDrawing = false;
-        checkRevealProgress();
-      }
-    });
-
-    if (fallbackBtn) {
-      fallbackBtn.addEventListener('click', completeReveal);
-    }
-
-    drawFoil();
-    window.addEventListener('resize', () => {
-      if (!isCardRevealed) drawFoil();
     });
   }
 
   // =========================================================
-  // 6. ADD TO CALENDAR (.ics) & SHARE INVITATION
+  // 6. SHARE INVITATION
   // =========================================================
-  const addCalBtn = document.getElementById('add-calendar-btn');
-  if (addCalBtn) {
-    addCalBtn.addEventListener('click', () => {
-      const icsLines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Yuva Kiran & Sree Naga Malleshwari//Wedding//EN',
-        'BEGIN:VEVENT',
-        'DTSTART:20261223T133000Z',
-        'DTEND:20261223T173000Z',
-        'SUMMARY:Wedding of Yuva Kiran & Sree Naga Malleshwari',
-        'DESCRIPTION:Dinner: 7:00 PM onwards | Subha Muhurtham: 7:46 PM | Dress Code: Traditional Indian attire - Red & Gold',
-        'LOCATION:Sri Krishna Convention Hall, 11-55, Eluru - Jangareddygudem Rd, Gangannagudem, Akkireddigudem, Andhra Pradesh 534450',
-        'END:VEVENT',
-        'END:VCALENDAR',
-      ].join('\r\n');
-
-      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Yuva-Kiran-and-Sree-Naga-Malleshwari-Wedding.ics';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    });
-  }
 
   const shareBtn = document.getElementById('share-invite-btn');
   const shareLabel = document.getElementById('share-btn-label');

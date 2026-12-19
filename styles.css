@@ -87,13 +87,25 @@ body.locked {
   pointer-events: none;
 }
 
-.palace-video {
+.palace-video,
+.reveal-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.reveal-video {
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.reveal-video.active {
+  opacity: 1;
 }
 
 .opening-vignette {
@@ -180,24 +192,6 @@ body.locked {
   box-shadow:
     0 0 42px rgba(233, 206, 121, 0.8),
     inset 0 0 22px rgba(233, 206, 121, 0.35);
-}
-
-.skip-intro-btn {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1.25rem;
-  z-index: 3;
-  background: rgba(20, 4, 7, 0.64);
-  backdrop-filter: blur(8px);
-  color: var(--gold-bright);
-  border: 1px solid rgba(233, 206, 121, 0.45);
-  border-radius: 999px;
-  padding: 0.45rem 1rem;
-  font-family: var(--font-display);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
 }
 
 @keyframes pulseGlow {
@@ -297,7 +291,7 @@ body.locked {
 }
 
 /* =========================================================
-   2. HERO SECTION (ARCHED EDITORIAL SILK CARD)
+   2. HERO SECTION (HOME PAGE IMAGE + ANIMATED COUPLE NAMES)
    ========================================================= */
 .hero-section {
   position: relative;
@@ -306,134 +300,149 @@ body.locked {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 0;
+  overflow: hidden;
+  background: #21050a;
 }
 
-.hero-inner {
-  display: flex;
-  justify-content: center;
+/* Blurred ambient backdrop for wide desktop screens */
+.hero-backdrop {
+  position: absolute;
+  inset: -20px;
+  background-image: url('home page image.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.42);
+  transform: scale(1.06);
+  pointer-events: none;
 }
 
-.hero-arch-card {
+.hero-stage {
   position: relative;
   width: 100%;
-  max-width: 540px;
-  padding: 3.5rem 1.75rem 2.75rem;
+  height: 100dvh;
+  max-width: calc(100dvh * 0.5625);
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 600px) {
+  .hero-stage {
+    max-width: 100%;
+  }
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Positioned in the open sunlit sky zone below "TOGETHER WITH THEIR FAMILIES" */
+.hero-text-overlay {
+  position: absolute;
+  top: 23.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  max-width: 460px;
   text-align: center;
-  background: var(--ivory-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(212, 175, 55, 0.58);
-  border-radius: 260px 260px 24px 24px;
-  box-shadow:
-    var(--shadow-editorial),
-    inset 0 0 0 6px rgba(251, 248, 241, 0.9),
-    inset 0 0 0 7px rgba(212, 175, 55, 0.25);
+  z-index: 3;
+  pointer-events: none;
 }
 
-.arch-ornament {
-  margin-bottom: 0.75rem;
-}
-
-.telugu-invocation {
-  font-family: var(--font-telugu);
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--burgundy);
-  margin-bottom: 0.45rem;
-}
-
-.hero-kicker {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 1.35rem;
-}
-
-.couple-names {
+.hero-couple-names {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 9vw, 4.1rem);
+  font-size: clamp(2.05rem, 8.2vw, 3.05rem);
   font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 1.35rem;
-}
-
-.shimmer-text {
-  display: block;
-  background: linear-gradient(
-    115deg,
-    #8c6614 0%,
-    #d4af37 28%,
-    #f8e7a8 50%,
-    #d4af37 72%,
-    #8c6614 100%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldShimmer 5.5s linear infinite;
-}
-
-.couple-ampersand {
-  display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 0.62em;
+  line-height: 1.06;
   color: var(--burgundy);
-  margin: 0.15rem 0;
+  text-shadow:
+    0 2px 16px rgba(255, 250, 236, 0.96),
+    0 0 6px rgba(255, 250, 236, 0.9);
+  margin-bottom: 0.55rem;
 }
 
-@keyframes goldShimmer {
-  0% { background-position: 200% center; }
-  100% { background-position: -200% center; }
+.hero-couple-names .name-line,
+.hero-couple-names .name-amp {
+  display: block;
 }
 
-.hero-invite-copy {
-  max-width: 400px;
-  margin: 0 auto 1.75rem;
-  font-size: 0.98rem;
-  color: var(--ink-muted);
+.hero-couple-names .name-amp {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.62em;
+  color: var(--gold-deep);
+  margin: 0.05rem 0;
 }
 
-.hero-date-pill {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.45rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
-  color: var(--gold-bright);
-  border: 1px solid rgba(212, 175, 55, 0.7);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  box-shadow: 0 10px 24px rgba(33, 5, 10, 0.18);
-  margin-bottom: 2rem;
+.hero-small-paragraph {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 2.9vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #3d1d22;
+  max-width: 310px;
+  margin: 0 auto;
+  text-shadow: 0 1px 10px rgba(255, 250, 236, 0.95);
 }
 
-.scroll-cue {
+/* Letter-by-letter & word-by-word reveal animations */
+.anim-char,
+.anim-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  filter: blur(3px);
+}
+
+.hero-stage.animate-text .anim-char,
+.hero-stage.animate-text .anim-word {
+  animation: letterReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.15rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(33, 5, 10, 0.65);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(233, 206, 121, 0.55);
   text-decoration: none;
-  color: var(--gold-deep);
+  color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   animation: floatDown 2.2s ease-in-out infinite;
 }
 
 @keyframes floatDown {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 5px); }
 }
 
 /* =========================================================
@@ -512,131 +521,295 @@ body.locked {
 /* =========================================================
    3. GOLD SCRATCH CARD + SPARKLE BURST
    ========================================================= */
-.scratch-card-wrapper {
+.section-kicker-pill {
+  display: inline-block;
+  padding: 0.32rem 1rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 0.65rem;
+}
+
+.royal-scroll-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.scratch-card {
-  position: relative;
+.royal-scroll {
   width: 100%;
-  max-width: 400px;
-  height: 224px;
-  border-radius: var(--radius-lg);
-  border: 1.5px solid var(--gold);
-  background: var(--ivory);
-  box-shadow: var(--shadow-editorial), 0 0 0 6px rgba(212, 175, 55, 0.12);
-  overflow: hidden;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.scratch-reveal-content {
+.royal-scroll:not(.is-unrolled) {
+  cursor: pointer;
+}
+
+/* 3D Metallic Gold & Carved-Wood Scroll Rollers */
+.scroll-roller {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 12px rgba(33, 5, 10, 0.28));
+}
+
+.scroll-roller-bottom {
+  cursor: grab;
+  touch-action: none;
+}
+
+.scroll-roller-bottom:active {
+  cursor: grabbing;
+}
+
+.roller-bar {
+  flex: 1;
+  height: 18px;
+  background: linear-gradient(
+    180deg,
+    #6b4910 0%,
+    #d4af37 28%,
+    #f6e3a1 48%,
+    #b68924 72%,
+    #4d3308 100%
+  );
+  border-top: 1px solid rgba(255, 245, 205, 0.6);
+  border-bottom: 1px solid rgba(40, 22, 4, 0.6);
+}
+
+.roller-knob {
+  width: 20px;
+  height: 26px;
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    #5d3e0c 0%,
+    #d4af37 32%,
+    #f8e7a8 50%,
+    #9f7418 76%,
+    #3d2705 100%
+  );
+  border: 1px solid rgba(82, 52, 10, 0.75);
+  box-shadow: inset 0 0 4px rgba(255, 248, 220, 0.5);
+}
+
+/* Unrolling Red & Gold Silk Parchment */
+.scroll-parchment {
+  position: relative;
+  width: calc(100% - 48px);
+  height: 40px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #a3162a 0%, #7a0d1d 55%, #520612 100%);
+  box-shadow:
+    inset 10px 0 18px rgba(212, 175, 55, 0.28),
+    inset -10px 0 18px rgba(212, 175, 55, 0.28),
+    inset 0 10px 18px rgba(0, 0, 0, 0.35),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.35),
+    0 14px 34px rgba(33, 5, 10, 0.22);
+  transition: height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.royal-scroll.is-dragging .scroll-parchment {
+  transition: none;
+}
+
+.royal-scroll.is-unrolled .scroll-parchment {
+  height: 318px;
+}
+
+/* Golden Thread Tie when Rolled */
+.scroll-thread {
   position: absolute;
   inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.thread-cord {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f6e3a1 0px,
+    #d4af37 6px,
+    #8c6614 10px
+  );
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.thread-knot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff3c4, #c99a3b 65%, #7a540e 100%);
+  border: 1.5px solid #fff3c4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.royal-scroll.is-unrolled .scroll-thread {
+  opacity: 0;
+  transform: scale(1.12);
+}
+
+/* Red Silk Content Inside */
+.scroll-silk-inner {
+  position: absolute;
+  inset: 0;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.55s ease 0.25s;
+}
+
+.royal-scroll.is-unrolled .scroll-silk-inner {
+  opacity: 1;
+}
+
+.silk-gold-border {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(233, 206, 121, 0.78);
+  outline: 1px solid rgba(233, 206, 121, 0.35);
+  outline-offset: -6px;
+  padding: 1.25rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1.25rem;
-  background: radial-gradient(circle at center, #fffdf9 0%, #f4ead7 100%);
+  color: var(--ivory);
 }
 
-.reveal-label {
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  margin-bottom: 0.25rem;
-}
-
-.reveal-day {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-style: italic;
-  color: var(--ink-muted);
-}
-
-.reveal-date {
-  font-family: var(--font-serif);
-  font-size: 2.05rem;
-  font-weight: 700;
-  color: var(--burgundy);
-  line-height: 1.12;
-  margin: 0.15rem 0 0.35rem;
-}
-
-.reveal-time {
-  font-size: 0.88rem;
-  color: var(--ink);
+.silk-telugu-top {
+  font-family: var(--font-telugu);
+  font-size: 0.85rem;
+  color: var(--gold-bright);
   margin-bottom: 0.35rem;
 }
 
-.reveal-telugu {
-  font-family: var(--font-telugu);
-  font-size: 0.95rem;
-  color: var(--gold-deep);
+.silk-label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 241, 0.82);
+  margin-bottom: 0.2rem;
 }
 
-.scratch-canvas,
+.silk-day {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.silk-date {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 6.5vw, 2.25rem);
+  font-weight: 700;
+  color: #fff8e7;
+  line-height: 1.12;
+  margin: 0.15rem 0 0.45rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.silk-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 160px;
+  margin: 0.2rem auto 0.5rem;
+}
+
+.silk-divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(233, 206, 121, 0.55);
+}
+
+.silk-divider i {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--gold-bright);
+}
+
+.silk-time {
+  font-size: 0.92rem;
+  color: rgba(255, 248, 231, 0.95);
+  margin-bottom: 0.3rem;
+}
+
+.silk-telugu-bottom {
+  font-family: var(--font-telugu);
+  font-size: 0.95rem;
+  color: var(--gold-bright);
+}
+
 .sparkle-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.scratch-canvas {
-  touch-action: none;
-  cursor: grab;
-  transition: opacity 0.7s ease;
-  z-index: 2;
-}
-
-.scratch-canvas.revealed {
-  opacity: 0;
   pointer-events: none;
+  z-index: 5;
 }
 
-.sparkle-canvas {
-  pointer-events: none;
-  z-index: 3;
-}
-
-.scratch-actions {
-  margin-top: 1.15rem;
-  text-align: center;
-}
-
-.scratch-status {
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-  margin-bottom: 0.65rem;
-}
-
-.scratch-btn-row {
+.scroll-actions {
+  margin-top: 1.25rem;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   gap: 0.75rem;
 }
 
-.text-link-btn {
-  background: none;
-  border: none;
-  color: var(--burgundy);
+.unroll-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+  color: var(--gold-bright);
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
   cursor: pointer;
-  padding: 0.45rem 0.6rem;
+  touch-action: none;
+  box-shadow: 0 10px 24px rgba(33, 5, 10, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.unroll-pill-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(33, 5, 10, 0.3);
 }
 
 .pill-outline-btn {
@@ -654,6 +827,7 @@ body.locked {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
@@ -1046,14 +1220,17 @@ body.locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer-text,
   .tap-door-circle,
-  .scroll-cue {
+  .hero-scroll-cue {
     animation: none;
   }
-  .reveal {
+  .reveal,
+  .anim-char,
+  .anim-word {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
+    animation: none;
   }
 }
